@@ -109,19 +109,19 @@ Use generic placeholders and primary-source links for API/version claims.
 
 ## Development and validation
 
-Use Python 3.14. The validator requires PyYAML; image comparison and its tests require NumPy and
+Use JIT-enabled Python 3.15 for local development. CI also tests Python 3.14 for compatibility. The validator requires PyYAML; image comparison and its tests require NumPy and
 Pillow. Shell helpers require Bash; app/device workflows require macOS and Xcode. VRT can run on
 other platforms against existing captures.
 
 ```bash
-python3.14 -m venv .venv
+python3.15 -m venv .venv
 . .venv/bin/activate
-python3.14 -m pip install -r requirements-dev.txt
-python3.14 scripts/validate_skills.py
+python3.15 -m pip install -r requirements-dev.txt
+python3.15 scripts/validate_skills.py
 bash -n scripts/install.sh skills/ios-game-simulator-automation/scripts/sim_smoke.sh
-python3.14 -m unittest discover -s tests -v
+python3.15 -m unittest discover -s tests -v
 # macOS/Xcode only: real temporary XCTest and Swift Testing packages
-python3.14 tests/swift_integration.py
+python3.15 tests/swift_integration.py
 ```
 
 The unit suite uses temporary folders, generated image fixtures and mocked simulator commands;
@@ -129,7 +129,7 @@ it does not modify a live simulator or user-level skill installation. The macOS 
 builds temporary Swift packages. CI runs structural/behavioral checks on Linux and macOS, plus
 real Swift integration on macOS. Syntax and metadata checks alone do not validate skill advice.
 
-For an installed VRT skill alone, create a Python 3.14 virtual environment and install
+For an installed VRT skill alone, create a Python 3.15 virtual environment and install
 `numpy` and `Pillow`. The XCTest runner uses only Python's standard library.
 
 ## License

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate YAML metadata, skill naming, and local documentation references.
 
-Requires Python 3.14 and PyYAML. This validates structure, not technical correctness.
+Tested with Python 3.14 and 3.15 and PyYAML. This validates structure, not technical correctness.
 Run from any directory; --root supports isolated fixture validation.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 try:
     import yaml
 except ImportError:
-    sys.exit("Install validation dependencies: python3.14 -m pip install -r requirements-dev.txt")
+    sys.exit("Install validation dependencies: python3.15 -m pip install -r requirements-dev.txt")
 
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 

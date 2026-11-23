@@ -41,7 +41,7 @@ try:
     import numpy as np
     from PIL import Image, ImageDraw
 except ImportError:
-    sys.exit("vrt_compare.py needs numpy and Pillow: python3.14 -m pip install numpy pillow")
+    sys.exit("vrt_compare.py needs numpy and Pillow: python3.15 -m pip install numpy pillow")
 
 TILE = 24
 SSIM_TILE_FAIL = 0.6         # a tile this dissimilar with a mean |delta| above 4 ...

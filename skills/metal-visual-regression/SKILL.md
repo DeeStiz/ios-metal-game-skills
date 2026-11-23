@@ -7,7 +7,7 @@ license: MIT
 # Visual regression for a Metal game
 
 Goal: flag possible visual regressions for review using deterministic captures. Pixel differences
-and signature heuristics are evidence, not proof of a specific root cause. Requires Python 3.14,
+and signature heuristics are evidence, not proof of a specific root cause. Tested with Python 3.14 and 3.15,
 NumPy and Pillow for comparison; the app-side capture mode is an integration you must implement.
 
 ## 1. Deterministic capture mode in the app
@@ -43,8 +43,8 @@ visual bug** at that spot.
 ## 3. Compare
 
 From the installed skill folder, run
-`python3.14 scripts/vrt_compare.py BASELINE_DIR CANDIDATE_DIR --out REPORT` after installing
-NumPy and Pillow in a Python 3.14 virtual environment:
+`python3.15 scripts/vrt_compare.py BASELINE_DIR CANDIDATE_DIR --out REPORT` after installing
+NumPy and Pillow in a Python 3.15 virtual environment:
 
 - requires existing, distinct directories and matching nonempty frame sets; missing/new frames
   fail and need explicit review. Sequences start at 00 without gaps, with at least 2 static or
