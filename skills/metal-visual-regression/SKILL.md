@@ -43,8 +43,8 @@ visual bug** at that spot.
 ## 3. Compare
 
 From the installed skill folder, run
-`python3.15 scripts/vrt_compare.py BASELINE_DIR CANDIDATE_DIR --out REPORT` after installing
-NumPy and Pillow in a Python 3.15 virtual environment:
+`python3 scripts/vrt_compare.py BASELINE_DIR CANDIDATE_DIR --out REPORT` after installing
+NumPy and Pillow in a virtual environment with Python 3.14 or newer:
 
 - requires existing, distinct directories and matching nonempty frame sets; missing/new frames
   fail and need explicit review. Sequences start at 00 without gaps, with at least 2 static or

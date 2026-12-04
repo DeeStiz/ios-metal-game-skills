@@ -44,10 +44,10 @@ the checksum placeholder with the SHA-256 of the verified cook output, before bu
 
 Here `165` is `VK_FORMAT_ASTC_6x6_UNORM_BLOCK`. The other sample semantics are
 `color-srgb` and `linear-data`. From the installed skill folder, point the checker at a built
-bundle or resources directory using Python 3.14 or 3.15.
+bundle or resources directory using Python 3.14 or newer.
 
 ```bash
-python3.15 scripts/check_cooked_textures.py /path/to/Game.app --expected-revision r1
+python3 scripts/check_cooked_textures.py /path/to/Game.app --expected-revision r1
 ```
 
 Supply the chosen revision from the cook or release job to catch a stale bundle whose old catalog
