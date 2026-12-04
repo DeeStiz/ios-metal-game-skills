@@ -1,12 +1,15 @@
 # iOS Metal Game Skills
 
-Agent Skills for building native iOS/iPadOS games with **Swift, Metal and a physics engine**.
-They work with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor and any other agent
-that reads the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + optional
-`references/` and `scripts/`).
+**This repository is genre-agnostic for native Swift and Metal games on iOS and iPadOS.**
+The examples focus on 3D games. An open-world game can use the same rendering and profiling
+skills as a racer or platformer. Choose the skills that fit your game's features and architecture.
 
-Practical engineering patterns for native games: a SwiftUI shell, a testable simulation,
-a native physics bridge, and a Metal renderer. These skills help an agent make implementation
+These Agent Skills work with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor and
+any other agent that reads the open [Agent Skills](https://agentskills.io) format
+(`SKILL.md` + optional `references/` and `scripts/`).
+
+Practical engineering patterns include hosting Metal in SwiftUI, building a testable simulation,
+and integrating native physics. These skills help an agent make implementation
 and validation decisions; they do not provide a game engine or guarantee a particular visual
 quality level. Art direction, assets, animation, accessibility and sustained device playtesting
 remain part of shipping a polished game.
