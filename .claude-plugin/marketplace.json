@@ -2,13 +2,13 @@
   "name": "ios-metal-game-skills",
   "owner": { "name": "DeeStiz", "url": "https://github.com/DeeStiz" },
   "metadata": {
-    "description": "Agent skills for native iOS Metal game development."
+    "description": "Agent Skills for native Swift and Metal games on iOS, iPadOS, and macOS."
   },
   "plugins": [
     {
       "name": "ios-metal-game-skills",
       "source": "./",
-      "description": "Production lessons for native iOS/iPadOS Metal games, packaged as Agent Skills.",
+      "description": "Genre-agnostic skills for native Swift and Metal games on iOS, iPadOS, and macOS.",
       "category": "development"
     }
   ]

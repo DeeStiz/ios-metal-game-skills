@@ -1,6 +1,6 @@
 # iOS Metal Game Skills
 
-**This repository is genre-agnostic for native Swift and Metal games on iOS and iPadOS.**
+**This repository is genre-agnostic for native Swift and Metal games on iOS, iPadOS, and macOS.**
 The examples focus on 3D games. An open-world game can use the same rendering and profiling
 skills as a racer or platformer. Choose the skills that fit your game's features and architecture.
 
@@ -18,6 +18,10 @@ Case studies explain failure modes. Numerical thresholds, geometry budgets and q
 are examples to calibrate for your content and devices, not portable performance promises.
 Preserve your project's architecture and product decisions unless the requested change requires
 revisiting them. Commands and app hooks labeled as examples need integration into your game.
+
+For a native Mac game, start with the [macOS Metal host](skills/metal-game-architecture/references/native-macos-host.md)
+and [local profiling commands](skills/metal-gpu-performance/references/profiling-commands.md).
+The iOS Simulator automation and mobile deployment examples apply to iOS and iPadOS.
 
 ## Skills
 

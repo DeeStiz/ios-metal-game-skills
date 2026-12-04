@@ -1,6 +1,6 @@
 ---
 name: metal-gpu-performance
-description: Find and cut GPU and CPU frame cost in an iOS Metal game - repeatable measurement, vertex/geometry budgets, shadow cascades, LODs and impostors, fragment variants, bind and state-change reduction, and hitches from destruction or physics. Use when frame time is over budget on device, when planning a performance pass, or when a single event (explosion, collapse) causes a long frame.
+description: Find and cut GPU and CPU frame cost in a Metal game on iOS, iPadOS, or macOS - repeatable measurement, vertex/geometry budgets, shadow cascades, LODs and impostors, fragment variants, bind and state-change reduction, and hitches from destruction or physics. Use when frame time is over budget on device, when planning a performance pass, or when a single event (explosion, collapse) causes a long frame.
 license: MIT
 ---
 

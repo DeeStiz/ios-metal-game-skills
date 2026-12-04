@@ -1,6 +1,6 @@
 ---
 name: metal-game-architecture
-description: Structure a native iOS/iPadOS game built on Swift, Metal and a physics engine so gameplay stays deterministic and the renderer, HUD and audio stay pure consumers. Use when starting a Metal game, adding a new system (weather, AI, water, vehicles), deciding where state should live, wiring SwiftUI around a Metal view, or untangling a renderer that mutates gameplay.
+description: Structure a native Swift and Metal game on iOS, iPadOS, or macOS so gameplay stays deterministic and the renderer, HUD and audio stay pure consumers. Use when starting a Metal game, adding a new system (weather, AI, water, vehicles), deciding where state should live, wiring SwiftUI around a Metal view, or untangling a renderer that mutates gameplay.
 license: MIT
 ---
 
@@ -63,11 +63,11 @@ SwiftUI app shell ─► session controller (adapter) ─► engine reducers (pu
 9. **Level-derived state lives in a context, not in `static let`.** See
    `references/level-context.md`. Process-wide statics make in-process level switching
    impossible and leak the previous level.
-10. **SwiftUI is the shell, not the game.** For an iOS 17+ custom presentation path, a
-    `UIViewRepresentable` can host a view owning `CAMetalLayer` and `CAMetalDisplayLink`.
-    An existing MTKView-based renderer can preserve the same ownership boundaries. SwiftUI gets compact, cache-keyed scalar
-    snapshots (labels, values, callbacks) so the HUD does not invalidate at 120 Hz when nothing
-    changed. It never receives mutable world or physics objects.
+10. **SwiftUI hosts the game view.** Use `UIViewRepresentable` on iOS and iPadOS or
+    `NSViewRepresentable` on macOS to host an `MTKView` or a custom `CAMetalLayer` view.
+    See the [native macOS host](references/native-macos-host.md) for AppKit and drawable sizing.
+    Give SwiftUI compact, cache-keyed snapshots of labels, values, and callbacks. Keep mutable
+    world and physics objects inside the game session.
 
 Use the [HUD layout and update budgets](references/hud-layout-and-update-budgets.md)
 recipe to check panel placement and observe which HUD slices react to snapshot changes.

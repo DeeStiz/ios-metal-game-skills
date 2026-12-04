@@ -17,7 +17,8 @@ First tagged GitHub release. Includes all 15 skills and their runnable examples.
 
 ### Documentation and compatibility
 
-- Clarify that the collection is genre-agnostic for native Swift and Metal games on iOS and iPadOS.
+- Clarify that the collection is genre-agnostic for native Swift and Metal games on iOS,
+  iPadOS, and macOS. Add native Mac windowing and profiling guidance.
 - Use Python 3.14 or newer for the Python tools and repository checks.
 - Add contributor guidance, a changelog, and an issue form for skill and tool reports.
 - Update the MIT copyright notice to LDM Co LLC and contributors.

@@ -1,6 +1,6 @@
 ---
 name: metal-frame-pacing
-description: Drive an iOS Metal game with CAMetalDisplayLink, choose frame-rate ranges that actually present, keep a fixed-step simulation decoupled from presentation, and make frame starvation impossible to miss. Use when frames stutter or lock to 30 fps, when "only the HUD moves" or the 3D view freezes, when adding a worker-prepared render plan, or when setting up ProMotion / 120 Hz support.
+description: Drive a Metal game on iOS, iPadOS, or macOS with CAMetalDisplayLink, choose frame-rate ranges that actually present, keep a fixed-step simulation decoupled from presentation, and make frame starvation impossible to miss. Use when frames stutter or lock to 30 fps, when "only the HUD moves" or the 3D view freezes, when adding a worker-prepared render plan, or when setting up ProMotion / 120 Hz support.
 license: MIT
 ---
 
@@ -8,11 +8,13 @@ license: MIT
 
 ## Display link setup
 
-- Use `CAMetalDisplayLink` (iOS 17+) on a `UIView` that owns the `CAMetalLayer`. Render to the
-  drawable it hands you and use its `targetPresentationTimestamp`; don't call
-  `nextDrawable()` yourself on that path.
-- Default to an adaptive **30–60 Hz** range; offer up to 120 Hz as an opt-in "Performance mode"
-  (needs `CADisableMinimumFrameDurationOnPhone = YES` in Info.plist for >60 Hz on iPhone).
+- For a custom `CAMetalLayer` host, use `CAMetalDisplayLink` on iOS and iPadOS 17 or later
+  with a `UIView`, or on macOS 14 or later with an AppKit `NSView`. Use the callback's
+  drawable and `targetPresentationTimestamp` on this path.
+- A mobile starting policy is an adaptive **30–60 Hz** range with up to 120 Hz as a
+  performance option. On iPhone, more than 60 Hz requires
+  `CADisableMinimumFrameDurationOnPhone = YES` in Info.plist. On Mac, choose a cadence
+  for the display and workload, and check it again when the game window moves to another display.
 - A frame-rate range is a preference, not a guarantee. For a desired fixed cadence, request
   a supported fixed range and measure actual presents. A range such as 30–40 can settle at 30;
   supported rates and power/thermal policy vary by device and display.
