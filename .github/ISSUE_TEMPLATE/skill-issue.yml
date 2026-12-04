@@ -1,0 +1,22 @@
+name: Skill or tool issue
+description: Report an inaccurate recipe, broken example, or script failure.
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill, script, or documentation
+      description: Give the name or link and the release or commit you used.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened?
+      description: Describe the expected result, the actual result, and the smallest steps that reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and evidence
+      description: Include relevant tool versions and a short log excerpt. Remove private paths, project identifiers, and credentials.

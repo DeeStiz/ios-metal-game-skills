@@ -1,9 +1,9 @@
 # Profiling commands
 
-Replace `$DEVICE`, `$BUNDLE_ID`, `$APP` with your values. List devices with
+Replace `$DEVICE`, `$BUNDLE_ID`, and `$PID` with your values. List devices with
 `xcrun devicectl list devices` and `xcrun xctrace list devices`.
 
-## Release build and install on a device
+## iOS and iPadOS Release build and install
 
 ```bash
 xcodebuild -scheme MyGame -configuration Release -destination "id=$DEVICE" \
@@ -16,7 +16,28 @@ xcrun devicectl device process launch --device "$DEVICE" --terminate-existing "$
 Launch requires an available, unlocked device. If locked, report that condition and have the
 owner unlock or launch it. Installation and process launch are separate evidence from gameplay.
 
-## Metal System Trace
+## Native macOS Release build and trace
+
+Build the macOS scheme from your project directory, then open the resulting app.
+
+```bash
+xcodebuild -scheme MyGame -configuration Release -destination 'platform=macOS' \
+  -derivedDataPath /tmp/mygame-macos build
+open /tmp/mygame-macos/Build/Products/Release/MyGame.app
+```
+
+Find the game's local PID, then record on the Mac while running the chosen route.
+
+```bash
+xcrun xctrace record --template 'Metal System Trace' \
+  --attach "$PID" --time-limit 60s --output /tmp/mygame-macos.trace
+xcrun xctrace export --input /tmp/mygame-macos.trace --toc
+```
+
+Use the template name reported by `xcrun xctrace list templates` on your toolchain.
+Record the Mac GPU, output size, and display mode with your result.
+
+## Metal System Trace on iOS or iPadOS
 
 Find the app's current PID on the selected device first. Template names and exported schemas
 vary by Xcode/device; inspect `xcrun xctrace list templates`, `record --help` and the export TOC.

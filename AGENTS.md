@@ -2,7 +2,7 @@
 
 This repository is a library of Agent Skills. If your tool loads `SKILL.md` files automatically,
 install them (see README). If not, read the matching file below **before** working on that kind
-of task in an iOS/iPadOS Swift + Metal game.
+of task in a native Swift and Metal game on iOS, iPadOS, or macOS.
 
 | Task | Read |
 |---|---|
@@ -25,7 +25,7 @@ of task in an iOS/iPadOS Swift + Metal game.
 Ground rules that apply to all of them:
 
 - Simulator results are functional/visual evidence only. Frame time and heat need a Release
-  build on a physical device.
+  build on the target hardware, including a native Mac build for macOS claims.
 - Renderer and shader code compiles only in the app build, so build the app after changing it.
 - Report what you changed, what you checked (with commands), and what is still unverified.
 

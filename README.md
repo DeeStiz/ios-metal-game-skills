@@ -1,6 +1,6 @@
 # iOS Metal Game Skills
 
-**This repository is genre-agnostic for native Swift and Metal games on iOS and iPadOS.**
+**This repository is genre-agnostic for native Swift and Metal games on iOS, iPadOS, and macOS.**
 The examples focus on 3D games. An open-world game can use the same rendering and profiling
 skills as a racer or platformer. Choose the skills that fit your game's features and architecture.
 
@@ -18,6 +18,10 @@ Case studies explain failure modes. Numerical thresholds, geometry budgets and q
 are examples to calibrate for your content and devices, not portable performance promises.
 Preserve your project's architecture and product decisions unless the requested change requires
 revisiting them. Commands and app hooks labeled as examples need integration into your game.
+
+For a native Mac game, start with the [macOS Metal host](skills/metal-game-architecture/references/native-macos-host.md)
+and [local profiling commands](skills/metal-gpu-performance/references/profiling-commands.md).
+The iOS Simulator automation and mobile deployment examples apply to iOS and iPadOS.
 
 ## Skills
 
@@ -96,6 +100,9 @@ python3 skills/game-level-data/scripts/sweep_level_grounding.py
 
 ## Install
 
+Pick a tag from [GitHub Releases](https://github.com/DeeStiz/ios-metal-game-skills/releases) if you
+need a pinned source version. Each release lists the changes included in that tag.
+
 ### Claude Code
 
 ```text
@@ -149,10 +156,8 @@ That keeps the context cost small even with all 15 installed.
 
 ## Contributing
 
-Pull requests are welcome, especially lessons from other Metal games. Each lesson should name the
-symptom, the cause and the fix, and include a measured number when there is one. Keep each `SKILL.md` under about 200 lines and put conditional detail in `references/`.
-Do not include private project names, identifiers, home paths, credentials or device identifiers.
-Use generic placeholders and primary-source links for API/version claims.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report an issue, add a skill example, and
+verify a pull request. See the [changelog](CHANGELOG.md) for changes by release.
 
 ## Development and validation
 
