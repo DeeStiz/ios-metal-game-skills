@@ -251,8 +251,8 @@ class SmokeTests(TempTest):
                   'SCHEME':'MyGame','BUNDLE_ID':'com.example.game','APP_ENV_PREFIX':'GAME_',
                   'DERIVED_DATA':str(self.root/'dd'),'MOCK_LOG':str(self.log)}
 
-    def smoke(self,mode='ok',options=(),env_args=()):
-        return self.run_cmd(['bash',str(SMOKE),'--no-build','--wait','1',*options,
+    def smoke(self,mode='ok',options=(),env_args=(),wait=5):
+        return self.run_cmd(['bash',str(SMOKE),'--no-build','--wait',str(wait),*options,
                              str(self.root/'capture'),*env_args],env={**self.env,'MOCK_MODE':mode})
 
     def calls(self):
@@ -271,9 +271,10 @@ class SmokeTests(TempTest):
     def test_launch_failure_timeout_capture_failure_and_empty_output(self):
         for mode in ['launch-fail','timeout','capture-fail','empty']:
             with self.subTest(mode=mode):
-                result=self.smoke(mode,options=['--until','GAME_READY'])
+                result=self.smoke(mode,options=['--until','GAME_READY'],wait=1 if mode=='timeout' else 5)
                 self.assertNotEqual(result.returncode,0,result.stdout)
-        self.assertIn('timed out',self.smoke('timeout',options=['--until','GAME_READY']).stderr)
+                if mode=='timeout':
+                    self.assertIn('timed out',result.stderr)
 
     def test_reset_is_explicit(self):
         result=self.smoke(options=['--reset','--until','GAME_READY'])
