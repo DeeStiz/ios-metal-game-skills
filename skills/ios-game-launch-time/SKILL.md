@@ -59,6 +59,10 @@ Use a device trace to determine whether pipeline creation is on the critical pat
 `MTLBinaryArchive`. OS caches vary with build and system state. Create PSOs asynchronously
 (`makeRenderPipelineState(descriptor:completionHandler:)`) in parallel either way.
 
+For temporal upscaling, use the [first-frame MetalFX cache check](references/first-frame-metalfx-cache.md)
+to verify that loading and rendering agree on the descriptor and that the first playable frame
+uses the prewarmed scaler.
+
 ## Loading screen
 
 Spend the wait on a mission briefing (title, objectives, map) instead of a progress list. Hand off

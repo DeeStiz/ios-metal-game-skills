@@ -65,6 +65,11 @@ Write down which material key each code-built surface uses (sawn lumber vs. trim
 fresh fracture vs. damaged framing) and which it must never use. Missing keys should fall back to a
 neutral default, not the damage material.
 
+## Cooked texture validation
+
+Use [cooked texture validation](references/cooked-texture-validation.md) to check the packaged
+catalog and compressed texture files, then verify decoding through the shipping loader.
+
 ## Checking a visual change
 
 1. App build.
