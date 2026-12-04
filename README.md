@@ -1,5 +1,7 @@
 # iOS Metal Game Skills
 
+[![Validation on main](https://github.com/DeeStiz/ios-metal-game-skills/actions/workflows/validate.yml/badge.svg?branch=main&event=push)](https://github.com/DeeStiz/ios-metal-game-skills/actions/workflows/validate.yml?query=branch%3Amain+event%3Apush)
+
 **This repository is genre-agnostic for native Swift and Metal games on iOS, iPadOS, and macOS.**
 The examples focus on 3D games. An open-world game can use the same rendering and profiling
 skills as a racer or platformer. Choose the skills that fit your game's features and architecture.
