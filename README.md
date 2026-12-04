@@ -96,6 +96,9 @@ python3 skills/game-level-data/scripts/sweep_level_grounding.py
 
 ## Install
 
+Pick a tag from [GitHub Releases](https://github.com/DeeStiz/ios-metal-game-skills/releases) if you
+need a pinned source version. Each release lists the changes included in that tag.
+
 ### Claude Code
 
 ```text
@@ -149,10 +152,8 @@ That keeps the context cost small even with all 15 installed.
 
 ## Contributing
 
-Pull requests are welcome, especially lessons from other Metal games. Each lesson should name the
-symptom, the cause and the fix, and include a measured number when there is one. Keep each `SKILL.md` under about 200 lines and put conditional detail in `references/`.
-Do not include private project names, identifiers, home paths, credentials or device identifiers.
-Use generic placeholders and primary-source links for API/version claims.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report an issue, add a skill example, and
+verify a pull request. See the [changelog](CHANGELOG.md) for changes by release.
 
 ## Development and validation
 
