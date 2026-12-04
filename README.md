@@ -24,8 +24,8 @@ revisiting them. Commands and app hooks labeled as examples need integration int
 | [metal-frame-pacing](skills/metal-frame-pacing/SKILL.md) | `CAMetalDisplayLink`, 30/60/120 Hz ranges, frozen 3D view, liveness watchdog |
 | [metal-adaptive-quality](skills/metal-adaptive-quality/SKILL.md) | dynamic resolution, MetalFX temporal/spatial, device tiers, thermal state, blurry frames |
 | [metal-gpu-performance](skills/metal-gpu-performance/SKILL.md) | frame time over budget: measurement, geometry, shadows, LOD, binds, hitches |
-| [metal-render-debugging](skills/metal-render-debugging/SKILL.md) | something renders wrong: slot clobbering, fallback textures, z-fighting, holes, haze |
-| [ios-game-launch-time](skills/ios-game-launch-time/SKILL.md) | tap-to-playable time, prewarm, cooked-product disk cache, pipelines |
+| [metal-render-debugging](skills/metal-render-debugging/SKILL.md) | rendering bugs, including Swift–Metal buffer layout, slot clobbering, fallback textures and z-fighting |
+| [ios-game-launch-time](skills/ios-game-launch-time/SKILL.md) | tap-to-playable time, first-frame MetalFX prewarm, cooked-product disk cache and pipelines |
 | [ios-game-simulator-automation](skills/ios-game-simulator-automation/SKILL.md) | letting agents build, launch, capture and play the game unattended |
 | [metal-visual-regression](skills/metal-visual-regression/SKILL.md) | deterministic captures and image diffs that catch render regressions |
 | [ios-game-device-telemetry](skills/ios-game-device-telemetry/SKILL.md) | diagnosing device-only problems from an on-device perf log |
@@ -33,7 +33,7 @@ revisiting them. Commands and app hooks labeled as examples need integration int
 | [game-destruction-physics](skills/game-destruction-physics/SKILL.md) | Jolt via a C bridge, tunnelable terrain, structural collapse, explosion hitches |
 | [ios-game-feel](skills/ios-game-feel/SKILL.md) | recoil, haptics, audio, slow motion and readable enemies without breaking determinism |
 | [game-center-integration](skills/game-center-integration/SKILL.md) | leaderboards, achievements, offline outbox, App Store Connect setup |
-| [procedural-art-and-lod](skills/procedural-art-and-lod/SKILL.md) | code-built geometry, vegetation, LODs, impostors, colour targets, art bible |
+| [procedural-art-and-lod](skills/procedural-art-and-lod/SKILL.md) | code-built geometry, vegetation, LODs, impostors, colour targets and cooked texture validation |
 | [agentic-ios-game-workflow](skills/agentic-ios-game-workflow/SKILL.md) | running a game repo with AI agents: AGENTS.md, tests, worktrees, evidence |
 
 Bundled scripts:
@@ -46,6 +46,26 @@ Bundled scripts:
 - `skills/agentic-ios-game-workflow/scripts/run_tests.py`: a macOS XCTest-only SwiftPM runner for
   expensive shared fixtures. Rejects unsupported discovery; use standard `swift test` for Swift
   Testing or mixed-framework packages.
+
+### First-frame checks
+
+Run these commands from the repository root. The Swift checks use macOS and Xcode.
+The buffer probe uses a Metal-capable GPU. For the cache check, add `--device` on a Mac
+that supports temporal MetalFX to create a scaler and verify its reuse.
+
+```bash
+xcrun swift skills/metal-render-debugging/scripts/check_buffer_layout.swift
+xcrun swift skills/ios-game-launch-time/scripts/check_metalfx_cache.swift
+python3.15 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/to/Game.app
+```
+
+- The [buffer layout probe](skills/metal-render-debugging/references/swift-metal-buffer-layout.md)
+  reads two Swift records on the GPU. Add `--swap-fields` to see a field-order mismatch.
+- The [MetalFX cache check](skills/ios-game-launch-time/references/first-frame-metalfx-cache.md)
+  exercises prewarm and lookup keys, and shows how to verify a cache hit on the first playable frame.
+- The [cooked texture check](skills/procedural-art-and-lod/references/cooked-texture-validation.md)
+  uses Python's standard library to check bundled ASTC KTX2 files against your cook catalog.
+  The guide includes the catalog schema and an on-device normal-map check.
 
 ## Install
 

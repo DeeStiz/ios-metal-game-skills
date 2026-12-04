@@ -76,6 +76,12 @@ Ship debug views behind a function constant or env knob: `1` NaN check (green ok
 For alpha cards, compare two-sided normal conventions against the authored normals and lighting
 model; avoid applying a universal flip/mirror rule without a debug-normal capture.
 
+## Swift–Metal buffer layout
+
+If a shader change shifts uniforms or breaks a vertex stream, use the
+[Swift–Metal buffer layout check](references/swift-metal-buffer-layout.md) to compare field
+offsets and array stride with values read back from the GPU.
+
 ## Crash after a big event
 
 "Spilled water overran the shared water mesh budget." Any dynamic geometry appended into a
