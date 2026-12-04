@@ -77,6 +77,12 @@ keyed only by reusable entity IDs and retain caches keyed by complete content id
 Example selection precedence: debug override → menu selection → saved level → bundled default.
 Keep debug overrides unavailable in normal shipping play.
 
+## Sweep shipped levels for grounding regressions
+
+Use the [all-level grounding sweep](references/all-level-grounding-sweep.md) to load every
+published level, probe placed props against authoritative terrain, and report missing levels
+or floating props. The fixture includes a flat base level and a sloped campaign level.
+
 ## Example acceptance checks
 
 1. `validate` and `check` pass.

@@ -1,12 +1,15 @@
 # iOS Metal Game Skills
 
-Agent Skills for building native iOS/iPadOS games with **Swift, Metal and a physics engine**.
-They work with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor and any other agent
-that reads the open [Agent Skills](https://agentskills.io) format (`SKILL.md` + optional
-`references/` and `scripts/`).
+**This repository is genre-agnostic for native Swift and Metal games on iOS and iPadOS.**
+The examples focus on 3D games. An open-world game can use the same rendering and profiling
+skills as a racer or platformer. Choose the skills that fit your game's features and architecture.
 
-Practical engineering patterns for native games: a SwiftUI shell, a testable simulation,
-a native physics bridge, and a Metal renderer. These skills help an agent make implementation
+These Agent Skills work with Claude Code, OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor and
+any other agent that reads the open [Agent Skills](https://agentskills.io) format
+(`SKILL.md` + optional `references/` and `scripts/`).
+
+Practical engineering patterns include hosting Metal in SwiftUI, building a testable simulation,
+and integrating native physics. These skills help an agent make implementation
 and validation decisions; they do not provide a game engine or guarantee a particular visual
 quality level. Art direction, assets, animation, accessibility and sustained device playtesting
 remain part of shipping a polished game.
@@ -66,6 +69,21 @@ python3.15 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/
 - The [cooked texture check](skills/procedural-art-and-lod/references/cooked-texture-validation.md)
   uses Python's standard library to check bundled ASTC KTX2 files against your cook catalog.
   The guide includes the catalog schema and an on-device normal-map check.
+
+### Gameplay checks
+
+Run these standard-library fixtures from the repository root with Python 3.15.
+
+```bash
+python3.15 skills/game-destruction-physics/scripts/check_post_edit_collision.py
+python3.15 skills/game-level-data/scripts/sweep_level_grounding.py
+```
+
+- The [post-edit collision check](skills/game-destruction-physics/references/post-edit-collision-checks.md)
+  compares hit results and work counts on the first query after an edit. Add
+  `--simulate-lazy-rebuild` to see a correct hit fail the work budget.
+- The [all-level grounding sweep](skills/game-level-data/references/all-level-grounding-sweep.md)
+  checks a bundled catalog for missing levels and floating props, including placement on a slope.
 
 ## Install
 

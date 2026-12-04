@@ -1,0 +1,7 @@
+{
+  "id": "hillside",
+  "terrain": {"extent": [-8, -8, 8, 8], "plane": [0, 0.25, 0]},
+  "props": [
+    {"id": "platform", "min": [0, 1, 0], "max": [4, 1.5, 2]}
+  ]
+}

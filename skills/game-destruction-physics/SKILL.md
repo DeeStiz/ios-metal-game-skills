@@ -60,6 +60,10 @@ raycasts during the gap. Instrument the slowest product and its owner before cha
 
 Also watch for growth over long sessions (debris never sleeping, caches keyed per event).
 
+Use the [post-edit collision checks](references/post-edit-collision-checks.md) to compare the
+first query on a new collision revision with a reference and catch whole-world rebuilds on the
+query path. The fixture also exercises a per-tick cleanup budget.
+
 ## Tests worth having
 
 - A tunnel bored upward reaches near the summit and stays enclosed.
