@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "levels": [
+    {"id": "base", "path": "base.json"},
+    {"id": "hillside", "path": "campaign/hillside.json"}
+  ]
+}

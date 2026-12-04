@@ -67,6 +67,21 @@ python3.15 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/
   uses Python's standard library to check bundled ASTC KTX2 files against your cook catalog.
   The guide includes the catalog schema and an on-device normal-map check.
 
+### Gameplay checks
+
+Run these standard-library fixtures from the repository root with Python 3.15.
+
+```bash
+python3.15 skills/game-destruction-physics/scripts/check_post_edit_collision.py
+python3.15 skills/game-level-data/scripts/sweep_level_grounding.py
+```
+
+- The [post-edit collision check](skills/game-destruction-physics/references/post-edit-collision-checks.md)
+  compares hit results and work counts on the first query after an edit. Add
+  `--simulate-lazy-rebuild` to see a correct hit fail the work budget.
+- The [all-level grounding sweep](skills/game-level-data/references/all-level-grounding-sweep.md)
+  checks a bundled catalog for missing levels and floating props, including placement on a slope.
+
 ## Install
 
 ### Claude Code
