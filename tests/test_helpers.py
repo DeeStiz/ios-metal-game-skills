@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VRT = ROOT / 'skills/metal-visual-regression/scripts/vrt_compare.py'
 RUNNER = ROOT / 'skills/agentic-ios-game-workflow/scripts/run_tests.py'
 SMOKE = ROOT / 'skills/ios-game-simulator-automation/scripts/sim_smoke.sh'
+REPLAY = ROOT / 'skills/ios-game-simulator-automation/scripts/replay_fixture.py'
+REPLAY_FIXTURE = REPLAY.parent.parent / 'fixtures/grid-walk.json'
 
 
 def module(name, path):
@@ -33,6 +35,46 @@ class TempTest(unittest.TestCase):
 
     def run_cmd(self, args, **kwargs):
         return subprocess.run(args, text=True, capture_output=True, timeout=30, **kwargs)
+
+
+class ReplayTests(TempTest):
+    def setUp(self):
+        super().setUp()
+        self.report = json.loads(REPLAY_FIXTURE.read_text(encoding="utf-8"))
+
+    def replay_report(self):
+        path = self.root / "field report.json"
+        path.write_text(json.dumps(self.report), encoding="utf-8")
+        return self.run_cmd([sys.executable, str(REPLAY), str(path)])
+
+    def test_default_fixture_from_another_directory(self):
+        result = self.run_cmd([sys.executable, str(REPLAY)], cwd=self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("result=match tick=6 x=3 y=2", result.stdout)
+
+    def test_changed_input_and_truncated_journal_fail(self):
+        self.report["inputs"][-1]["dy"] = 0
+        changed = self.replay_report()
+        self.assertEqual(changed.returncode, 1, changed.stderr)
+        self.assertIn("result=mismatch tick=6 x=3 y=1", changed.stdout)
+        self.assertIn("expected tick=6", changed.stdout)
+
+        self.report["inputs"].pop()
+        truncated = self.replay_report()
+        self.assertEqual(truncated.returncode, 1, truncated.stderr)
+        self.assertIn("result=mismatch tick=5", truncated.stdout)
+
+    def test_incompatible_report_and_tick_gap_are_invalid(self):
+        self.report["simulation_version"] = "grid-v2"
+        incompatible = self.replay_report()
+        self.assertEqual(incompatible.returncode, 2)
+        self.assertIn("unsupported simulation_version", incompatible.stderr)
+
+        self.report["simulation_version"] = "grid-v1"
+        del self.report["inputs"][1]
+        gap = self.replay_report()
+        self.assertEqual(gap.returncode, 2)
+        self.assertIn("expected input for tick 2", gap.stderr)
 
 
 class VisualTests(TempTest):

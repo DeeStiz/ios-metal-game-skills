@@ -23,9 +23,9 @@ Include:
 
 - presented fps and a cadence histogram; completed GPU ms p50/p90; encode CPU ms; authority
   tick ms (mean/max);
-- **miss attribution**: correlate misses with GPU, encode and callback timing; keep an unknown
-  category when evidence is insufficient rather than forcing a causal label;
-  `stall=` counts display-link callbacks arriving > 1.5 frames late (busy main thread);
+- **Miss attribution.** Correlate misses with GPU, encode and callback timing. Keep an unknown
+  category when evidence is insufficient. `stall=` counts callbacks arriving > 1.5 frames late.
+  Use a trace to distinguish running work from a wait or scheduling delay.
 - quality state: render scale, tier, upscaler mode, shader level, heat policy step;
 - OS thermal state and Low Power Mode;
 - build identity, session ID, device/OS, scenario, power state and sampling configuration on
@@ -60,6 +60,9 @@ launching fails while the phone is locked, so ask whoever has the phone to tap t
 5. Upscaler mode and sharpness fields.
 6. Quality policy and thermal state over time.
 7. Liveness lines: `liveCompleted` should rise with `callbacks`; any watchdog line is a stall.
+
+For an intermittent hitch, use the [missed-frame walkthrough](references/missed-frame-walkthrough.md)
+to locate the log sample in Instruments and follow the delay through CPU, thread-state and GPU data.
 
 ## Rules for claims
 

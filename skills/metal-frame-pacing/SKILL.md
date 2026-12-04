@@ -93,8 +93,9 @@ A healthy run shows `liveCompleted` rising with `callbacks`.
 
 ## Other pacing lessons
 
-- Attribute every presented miss to the latest completed frame: GPU over budget, encode (CPU)
-  late, or main thread busy (callback arrived > 1.5 frames late). Different fixes for each.
+- Correlate the presentation deadline with callback arrival, CPU encode and GPU completion.
+  Leave the cause open when the counters are inconclusive. Use the missed-frame walkthrough
+  in `ios-game-device-telemetry` to trace a late callback or GPU completion.
 - Simulator captures can reproduce some logic failures, but cannot establish device pacing.
   Log callbacks, submits, completions and rejection reasons on the physical device, especially
   when the symptom does not reproduce in the Simulator.

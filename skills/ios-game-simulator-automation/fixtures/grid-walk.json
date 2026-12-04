@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "simulation_version": "grid-v1",
+  "level": "grid-walk",
+  "start_tick": 0,
+  "expected_tick": 6,
+  "expected_state_hash": "dda66813bc7bb17b36d43532ce8e15d5aee6bb39cf793c52add9f2f8719fce62",
+  "inputs": [
+    {"tick": 1, "dx": 1, "dy": 0},
+    {"tick": 2, "dx": 1, "dy": 0},
+    {"tick": 3, "dx": 0, "dy": 1},
+    {"tick": 4, "dx": 1, "dy": 0},
+    {"tick": 5, "dx": 1, "dy": 0},
+    {"tick": 6, "dx": 0, "dy": 1}
+  ]
+}

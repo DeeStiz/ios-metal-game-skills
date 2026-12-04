@@ -17,18 +17,10 @@ select a battery-saving policy; it is not proof of GPU overload.
 
 ## Device tiers
 
-Pick a tier from `MTLDevice.supportsFamily(.appleN)`, not from model strings:
-
-| Tier | GPU family | Target | Scale ladder (ceiling → floor) | Upscaler |
-|---|---|---|---|---|
-| flagship | Apple10+ | 60 | 0.85 … 0.67 | temporal |
-| pro | Apple9 | 60 | 0.77 … 0.60 | temporal |
-| base | Apple7/8 | 60 | 0.67 … 0.50 | temporal |
-| entry | older | 30 | 0.60 … 0.50 | temporal if supported |
-
-These are illustrative initial settings, not verified budgets for every device in a family.
-Query scaler support and supported input-scale ranges, and account for memory and CPU limits.
-Select a supported fallback when a feature or scale is unavailable.
+Use `MTLDevice.supportsFamily(.appleN)` to group device capabilities. Query scaler support
+and valid input-scale ranges, and account for memory and CPU limits. Choose cadence, scale
+and scaler defaults with the [native vs MetalFX benchmark](references/native-vs-metalfx.md).
+Keep a supported fallback for unavailable modes or input scales.
 
 ## Dynamic resolution controller
 

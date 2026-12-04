@@ -56,7 +56,9 @@ a significant geometry bottleneck in a foliage-heavy or destructible scene.
 - Memoryless, unstored depth only when nothing reads it after the pass. Temporal upscaling,
   motion reconstruction and depth-aware postprocessing often require stored depth.
 - Half-resolution volumetrics/AO with a bilateral upsample.
-- Temporal upscaling with jitter is the biggest fragment lever (see `metal-adaptive-quality`).
+- Lower internal resolution can reduce fragment work. Use the native vs MetalFX benchmark
+  in `metal-adaptive-quality` to measure the full rendering path, including scaler inputs,
+  reconstruction and presentation.
 
 ## 4. Renderer CPU
 
@@ -84,7 +86,7 @@ A house collapse produced a 245 ms authority tick (186 ms static-collision topol
 1. Measurement harness + owner fields.
 2. Small isolated wins: shadow cadence, caster filtering, lighting binds.
 3. Bit-identical vertex wins (position stream, welding).
-4. Temporal jitter + lower temporal scale.
+4. A/B native and scaled rendering, then tune the chosen path's image quality.
 5. Content (duplicate meshes, prop LODs).
 6. Async topology for hitches.
 7. Medium-risk: shadow LODs, fragment variants, bloom format.

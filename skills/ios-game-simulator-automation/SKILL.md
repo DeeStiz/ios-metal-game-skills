@@ -1,6 +1,6 @@
 ---
 name: ios-game-simulator-automation
-description: Build, install, launch and capture an iOS game in the Simulator unattended - env-var debug knobs, grep-able log lines, stop-on-log-match, screenshots and video, scripted autopilot playthroughs, and sharing simulators between parallel agents. Use when an agent needs to run the game to check a change, reproduce a bug from a fixed camera, play a level end to end, or set up smoke tests.
+description: Build, install, launch and capture an iOS game in the Simulator unattended - env-var debug knobs, grep-able log lines, stop-on-log-match, screenshots and video, scripted autopilot playthroughs, and sharing simulators between parallel agents. Use when an agent needs to run the game to check a change, reproduce a bug from a fixed camera or a recorded input journal, play a level end to end, or set up smoke tests.
 license: MIT
 ---
 
@@ -79,6 +79,12 @@ A scripted route string, e.g.
 For projects with an autopilot, require a representative route with real actions and no cheats
 to reach the intended outcome. Projects without one can use human/device acceptance until an
 automated route is justified. Save reusable routes next to levels and still assess human usability.
+
+## Replay a field report
+
+Use the [field-report replay recipe](references/field-report-replay.md) to record resolved
+inputs by tick and verify the final state on a compatible build. The recipe includes a runnable
+synthetic fixture that exercises the report format and mismatch handling.
 
 ## Sharing simulators
 
