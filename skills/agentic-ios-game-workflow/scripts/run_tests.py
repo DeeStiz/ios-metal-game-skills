@@ -7,7 +7,7 @@ tests optimized and runs whole test classes in a few long-lived shard processes,
 fixture is built once per shard.
 
 XCTest only: fails if discovery includes Swift Testing or an unknown name format.
-Use standard `swift test` for mixed-framework packages. Requires macOS, Xcode and Python 3.14 or 3.15.
+Use standard `swift test` for mixed-framework packages. Requires macOS, Xcode and Python 3.14 or newer.
 Run it from the package root (or pass --package-path).
 
 Usage:

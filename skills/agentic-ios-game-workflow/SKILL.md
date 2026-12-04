@@ -28,13 +28,13 @@ for intentional compatibility contracts, but should have a deliberate review/upd
   baselines; explain the invariant and require review when changing it.
 - For macOS **XCTest-only** SwiftPM packages with expensive shared fixtures,
   `scripts/run_tests.py` builds once and runs classes in long-lived `xctest` shards. It requires
-  Python 3.15 and Xcode, rejects unknown/Swift Testing discovery, and verifies every selected
+  Python 3.14 or newer and Xcode, rejects unknown/Swift Testing discovery, and verifies every selected
   test completed. Use standard `swift test` for mixed-framework packages or Swift Testing.
   `--fast` uses debug configuration with `-O` in a separate scratch directory; validate that
   configuration's behavior before relying on it. Filter by class-name substring for focused
   runs. Timings depend on the package; logs go to `.build/test-shards/`.
 - Keep one runner per package scratch directory at a time; worktrees isolate parallel builds.
-  Example: `python3.15 scripts/run_tests.py --package-path /path/to/Engine --shards 4`.
+  Example: `python3 scripts/run_tests.py --package-path /path/to/Engine --shards 4`.
   Here `scripts/` is relative to the installed skill folder, not an assumed app-repo script.
 
 ## Pick the check that matches the change
@@ -62,6 +62,9 @@ A grep result is not a build/test result. Use unique log paths for concurrent ru
   mid-tier for level authoring, tuning, HUD tweaks, merges and re-verification; the strongest for
   simulation, determinism and renderer architecture.
 - Tests that pin absolute paths of the main checkout fail inside worktrees — make paths relative.
+
+Use the [shared Xcode compilation cache](references/shared-xcode-compilation-cache.md)
+recipe to reuse compilation across checkouts while keeping each worktree's DerivedData local.
 
 ## Evidence honesty
 

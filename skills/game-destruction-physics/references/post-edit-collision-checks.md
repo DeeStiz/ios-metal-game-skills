@@ -6,12 +6,12 @@ can hide the cost.
 
 ## Run the grid fixture
 
-From the installed skill folder, run these commands with Python 3.14 or 3.15. The fixture uses the
+From the installed skill folder, run these commands with Python 3.14 or newer. The fixture uses the
 standard library and keeps its scene data in the script.
 
 ```bash
-python3.15 scripts/check_post_edit_collision.py
-python3.15 scripts/check_post_edit_collision.py --simulate-lazy-rebuild
+python3 scripts/check_post_edit_collision.py
+python3 scripts/check_post_edit_collision.py --simulate-lazy-rebuild
 ```
 
 The fixture removes the first hit on one ray, inserts a closer hit on another, and leaves a third

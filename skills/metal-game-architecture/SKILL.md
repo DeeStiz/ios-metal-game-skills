@@ -69,6 +69,9 @@ SwiftUI app shell ─► session controller (adapter) ─► engine reducers (pu
     snapshots (labels, values, callbacks) so the HUD does not invalidate at 120 Hz when nothing
     changed. It never receives mutable world or physics objects.
 
+Use the [HUD layout and update budgets](references/hud-layout-and-update-budgets.md)
+recipe to check panel placement and observe which HUD slices react to snapshot changes.
+
 ## Boundaries table (fill in for your game)
 
 | Domain | Owns | Must not |

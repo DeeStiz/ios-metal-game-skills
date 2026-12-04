@@ -7,10 +7,10 @@ loaded versus levels expected and the total number of checked props.
 
 ## Run the sample
 
-From the installed skill folder, run the standard-library fixture with Python 3.14 or 3.15.
+From the installed skill folder, run the standard-library fixture with Python 3.14 or newer.
 
 ```bash
-python3.15 scripts/sweep_level_grounding.py
+python3 scripts/sweep_level_grounding.py
 ```
 
 The script loads [the catalog](../fixtures/grounding/catalog.json), which names a flat base scene

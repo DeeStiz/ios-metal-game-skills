@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 try:
     import yaml
 except ImportError:
-    sys.exit("Install validation dependencies: python3.15 -m pip install -r requirements-dev.txt")
+    sys.exit("Install validation dependencies: python3 -m pip install -r requirements-dev.txt")
 
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 

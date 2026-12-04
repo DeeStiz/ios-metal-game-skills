@@ -7,10 +7,10 @@ raw touch events and device motion are poor substitutes for the resolved input s
 
 ## Run the synthetic example
 
-From the installed skill folder, run the dependency-free verifier with Python 3.14 or 3.15.
+From the installed skill folder, run the dependency-free verifier with Python 3.14 or newer.
 
 ```bash
-python3.15 scripts/replay_fixture.py
+python3 scripts/replay_fixture.py
 ```
 
 It loads [the fixture](../fixtures/grid-walk.json) relative to the script and exits 0 after

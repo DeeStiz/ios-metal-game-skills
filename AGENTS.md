@@ -32,7 +32,7 @@ Ground rules that apply to all of them:
 ## Maintaining this repo
 
 - One folder per skill under `skills/`; `name` in the frontmatter equals the folder name.
-- `python3.15 scripts/validate_skills.py` and `python3.15 -m unittest discover -s tests -v` must pass.
-- Use JIT-enabled Python 3.15 for local development. Install development dependencies from `requirements-dev.txt`.
-- For test-runner changes on macOS, run `python3.15 tests/swift_integration.py`.
+- `python3 scripts/validate_skills.py` and `python3 -m unittest discover -s tests -v` must pass.
+- Use Python 3.14 or newer. Install development dependencies from `requirements-dev.txt`.
+- For test-runner changes on macOS, run `python3 tests/swift_integration.py`.
 - No project-specific identifiers, device UDIDs, team IDs, bundle IDs or secrets.

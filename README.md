@@ -54,12 +54,13 @@ Bundled scripts:
 
 Run these commands from the repository root. The Swift checks use macOS and Xcode.
 The buffer probe uses a Metal-capable GPU. For the cache check, add `--device` on a Mac
-that supports temporal MetalFX to create a scaler and verify its reuse.
+that supports temporal MetalFX to create a scaler and verify its reuse. The texture checker
+requires Python 3.14 or newer.
 
 ```bash
 xcrun swift skills/metal-render-debugging/scripts/check_buffer_layout.swift
 xcrun swift skills/ios-game-launch-time/scripts/check_metalfx_cache.swift
-python3.15 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/to/Game.app
+python3 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/to/Game.app
 ```
 
 - The [buffer layout probe](skills/metal-render-debugging/references/swift-metal-buffer-layout.md)
@@ -72,11 +73,11 @@ python3.15 skills/procedural-art-and-lod/scripts/check_cooked_textures.py /path/
 
 ### Gameplay checks
 
-Run these standard-library fixtures from the repository root with Python 3.15.
+Run these standard-library fixtures from the repository root with Python 3.14 or newer.
 
 ```bash
-python3.15 skills/game-destruction-physics/scripts/check_post_edit_collision.py
-python3.15 skills/game-level-data/scripts/sweep_level_grounding.py
+python3 skills/game-destruction-physics/scripts/check_post_edit_collision.py
+python3 skills/game-level-data/scripts/sweep_level_grounding.py
 ```
 
 - The [post-edit collision check](skills/game-destruction-physics/references/post-edit-collision-checks.md)
@@ -84,6 +85,14 @@ python3.15 skills/game-level-data/scripts/sweep_level_grounding.py
   `--simulate-lazy-rebuild` to see a correct hit fail the work budget.
 - The [all-level grounding sweep](skills/game-level-data/references/all-level-grounding-sweep.md)
   checks a bundled catalog for missing levels and floating props, including placement on a slope.
+
+### HUD and worktree checks
+
+- The [HUD budget fixture](skills/metal-game-architecture/references/hud-layout-and-update-budgets.md)
+  checks safe-area layout and observes which panels react to snapshot changes.
+- The [Xcode cache helper](skills/agentic-ios-game-workflow/references/shared-xcode-compilation-cache.md)
+  passes through your build arguments, keeps DerivedData local to each worktree, and shares a
+  compilation cache for matching inputs.
 
 ## Install
 
@@ -147,27 +156,29 @@ Use generic placeholders and primary-source links for API/version claims.
 
 ## Development and validation
 
-Use JIT-enabled Python 3.15 for local development. CI also tests Python 3.14 for compatibility. The validator requires PyYAML; image comparison and its tests require NumPy and
-Pillow. Shell helpers require Bash; app/device workflows require macOS and Xcode. VRT can run on
-other platforms against existing captures.
+Use Python 3.14 or newer. In these examples, `python3` should resolve to a supported interpreter.
+The validation matrix covers Python 3.14 and 3.15.
+The validator requires PyYAML. Image comparison and its tests require NumPy and Pillow.
+Shell helpers require Bash. App and device workflows require macOS and Xcode.
+VRT can run on other platforms against existing captures.
 
 ```bash
-python3.15 -m venv .venv
+python3 -m venv .venv
 . .venv/bin/activate
-python3.15 -m pip install -r requirements-dev.txt
-python3.15 scripts/validate_skills.py
+python3 -m pip install -r requirements-dev.txt
+python3 scripts/validate_skills.py
 bash -n scripts/install.sh skills/ios-game-simulator-automation/scripts/sim_smoke.sh
-python3.15 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 # macOS/Xcode only: real temporary XCTest and Swift Testing packages
-python3.15 tests/swift_integration.py
+python3 tests/swift_integration.py
 ```
 
 The unit suite uses temporary folders, generated image fixtures and mocked simulator commands;
 it does not modify a live simulator or user-level skill installation. The macOS integration test
-builds temporary Swift packages. CI runs structural/behavioral checks on Linux and macOS, plus
-real Swift integration on macOS. Syntax and metadata checks alone do not validate skill advice.
+builds temporary Swift packages. The validation workflow includes structural and behavioral checks
+on Linux and macOS, plus Swift integration on macOS. Syntax and metadata checks alone do not validate skill advice.
 
-For an installed VRT skill alone, create a Python 3.15 virtual environment and install
+For an installed VRT skill alone, create a virtual environment with Python 3.14 or newer and install
 `numpy` and `Pillow`. The XCTest runner uses only Python's standard library.
 
 ## License
